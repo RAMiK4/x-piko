@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PATCHES_REPO: Ramik4/rlx-patches
+  PATCHES_REPO: RAMiK4/rlx-patches
   APP_TITLE: "X Piko RLX"
   APP_PACKAGE: com.twitter.android
   FILE_PREFIX: X_Piko
