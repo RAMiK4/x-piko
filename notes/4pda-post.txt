@@ -1,8 +1,8 @@
-[img]https://4pda.to/static/c/img/att-3549/35493586.png[/img]  [size=2][b][color="#ff0040"]X Piko[/color][/b][/size] v12.50.0-prod.01 RLX Mod ✓
+[img]https://4pda.to/static/c/img/att-3549/35493586.png[/img]  [size=2][b][color="#0099cc"]X (Twitter) Piko[/color][/b][/size] v12.50.0-prod.01 RLX Mod ✓
 
 [b]Тип:[/b] Модификация
 [b]Версия:[/b] 12.50.0-prod.01
-[b]Краткое описание:[/b] X Piko (v3.13.0-dev.2) RLX v2.7.5, Glass navigation bar
+[b]Краткое описание:[/b] X (NewX) Piko (v3.13.0-dev.2) RLX v2.7.5, Glass navigation bar
 
 [spoiler=✔ Что нового в моде »]
 
@@ -103,7 +103,7 @@
 [/spoiler]
 [center][b]Скачать ↆ Download[/b][/center]
 
-▷ [b][color="#ff0040"]X Piko v12.50.0-prod.01[/color][/b] RLX 2.7.5 Mod ✓
+▷ [b][color="#0099cc"]X Piko v12.50.0-prod.01[/color][/b] RLX 2.7.5 Mod ✓
 
 [spoiler=☑ Информация о моде »]
 
