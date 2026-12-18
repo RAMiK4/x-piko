@@ -15,6 +15,8 @@ Builds of X (com.twitter.android) with [RLX Patches](https://github.com/RAMiK4/r
 
 Files: `X_Piko-v<X version>_RLX-v<RLX version>.apk`, such as `X_Piko-v12.48.1-prod.01_RLX-v2.6.6.apk`.
 
+Each published build (**publish** checked) removes the older releases at its end: the newest 3 published releases stay (the new one and the two before it); older ones are removed with their tags, and so are the tags of releases removed by hand. Drafts such as `source` are never touched.
+
 ## 4PDA post
 
 `notes/4pda-post.txt` is the post for the 4PDA topic, in the layout of the YT Morphe post (`.github/MAINTAINING.md`
