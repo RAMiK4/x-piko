@@ -4,6 +4,7 @@ name: Release X Piko RLX
 # them by default) and signs it. The stock app is an asset of the draft release `source` of this
 # repository (drafts are not public): an .apkm bundle (Morphe CLI merges it) or an .apk. If there are
 # several, the newest version is used.
+# One version of the app: no clone, the file name ends with _Mod (test builds: -b<build>_Mod).
 # Test builds (publish unchecked) are in the Artifacts of the run only.
 
 on:
@@ -184,6 +185,7 @@ jobs:
 
       - name: Patch
         env:
+          PUBLISH: ${{ inputs.publish }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -195,7 +197,10 @@ jobs:
           [ "${TEST_KEY:-}" != true ] || STORE_PASSWORD=Morphe
           BUILD=$GITHUB_RUN_NUMBER
           TAG="v${APP_VERSION}-rlx${RLX_VER}-b${BUILD}"
-          OUT="$RUNNER_TEMP/out/${FILE_PREFIX}-v${APP_VERSION}_RLX-v${RLX_VER}.apk"
+          base="${FILE_PREFIX}-v${APP_VERSION}_RLX-v${RLX_VER}"
+          # Test builds keep their build number, so that two of them are told apart on the phone
+          [ "$PUBLISH" = "true" ] || base="${base}-b${BUILD}"
+          OUT="$RUNNER_TEMP/out/${base}_Mod.apk"
           mkdir -p "$RUNNER_TEMP/out"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           echo "OUT_APK=$OUT" >> "$GITHUB_ENV"
