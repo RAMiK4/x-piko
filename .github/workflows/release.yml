@@ -39,6 +39,15 @@ env:
   # "Patch name" or "Patch name | key=value"
   EXTRA_PATCHES: |
     Disable Play Store updates
+  # Test variant for X 12.54.3, which the patches do not declare yet: applied with --force, without the patches of
+  # Piko that fail on it. Not for main.
+  DISABLED_PATCHES: |
+    NewX: Gallery profile Photos tab
+    NewX: Hide premium upsell
+    NewX: Hide profile Grok button
+    NewX: Hide timeline tabs bar
+    NewX: Theme
+    NewX: Unlock downloads
   # Native libraries kept in the APK, as in YT Morphe: the other architectures of the bundle are left out
   STRIPLIBS: arm64-v8a
   # Time zone of the phone the test builds are unzipped on
@@ -221,6 +230,14 @@ jobs:
               echo "  ✓ $name" >> "$RUNNER_TEMP/patches.txt"
             fi
           done <<< "$EXTRA_PATCHES"
+          [ "$PUBLISH" != "true" ] || { echo "::error::This branch is for test builds only"; exit 1; }
+          while IFS= read -r name; do
+            [ -n "$name" ] || continue
+            extra_args+=(-d "$name")
+            grep -vxF "  ✓ $name" "$RUNNER_TEMP/patches.txt" > "$RUNNER_TEMP/patches.tmp" || true
+            mv "$RUNNER_TEMP/patches.tmp" "$RUNNER_TEMP/patches.txt"
+          done <<< "$DISABLED_PATCHES"
+          extra_args+=(--force)
           sort -o "$RUNNER_TEMP/patches.txt" "$RUNNER_TEMP/patches.txt"
           echo "Patches: $(wc -l < "$RUNNER_TEMP/patches.txt")"
           java -jar "$RUNNER_TEMP/morphe-cli.jar" patch \
